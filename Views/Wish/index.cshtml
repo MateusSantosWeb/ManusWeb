@@ -1,0 +1,28 @@
+@model IEnumerable<WishListWeb.Models.WishViewModel>
+
+<div class="container mt-4">
+    <h2>Minha Lista de Desejos</h2>
+    <hr />
+    
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">Você ainda não tem desejos cadastrados.</div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Description</h5>
+                            <p class="card-text text-muted small">Criado em: @item.CreatedAt.ToShortDateString()</p>
+                            <button class="btn btn-danger btn-sm">Remover</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
